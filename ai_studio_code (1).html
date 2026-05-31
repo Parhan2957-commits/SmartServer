@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSaver - Tabungan Pintar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js untuk Grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Settings -->
+        <header>
+            <h1 data-lang="app_title"><i class="fas fa-piggy-bank"></i> SmartSaver</h1>
+            <div class="header-controls">
+                <select id="languageSelect">
+                    <option value="id">🇮🇩 ID</option>
+                    <option value="en">🇬🇧 EN</option>
+                </select>
+                <select id="currencySelect">
+                    <option value="IDR">IDR (Rp)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="JPY">JPY (¥)</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Goal Section -->
+        <section class="card goal-card fade-in">
+            <h2 data-lang="goal_title">Tujuan Tabungan</h2>
+            <input type="text" id="goalName" placeholder="Contoh: Beli Laptop Baru" data-lang-ph="goal_placeholder">
+            <input type="number" id="targetAmount" placeholder="Target Dana" data-lang-ph="target_placeholder">
+        </section>
+
+        <!-- Progress Section -->
+        <section class="card progress-card fade-in">
+            <h2 data-lang="progress_title">Progres Saat Ini</h2>
+            <div class="amount-display">
+                <span id="currentAmountDisplay">0</span> / <span id="targetAmountDisplay">0</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="percentage" id="percentageDisplay">0%</p>
+        </section>
+
+        <!-- Action Section (+ / -) -->
+        <section class="card action-card fade-in">
+            <h2 data-lang="action_title">Tambah / Tarik Dana</h2>
+            <input type="number" id="transactionAmount" placeholder="Jumlah" data-lang-ph="amount_placeholder">
+            <input type="text" id="transactionNote" placeholder="Catatan (Opsional)" data-lang-ph="note_placeholder">
+            <div class="action-buttons">
+                <button id="btnDeposit" class="btn-success"><i class="fas fa-plus"></i> <span data-lang="btn_deposit">Tambah</span></button>
+                <button id="btnWithdraw" class="btn-danger"><i class="fas fa-minus"></i> <span data-lang="btn_withdraw">Tarik</span></button>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="card tools-card fade-in">
+            <h2 data-lang="tools_title">Alat Tambahan</h2>
+            <div class="tools-grid">
+                <!-- Calculator -->
+                <div class="tool-box">
+                    <h3 data-lang="calc_title"><i class="fas fa-calculator"></i> Kalkulator Mini</h3>
+                    <input type="text" id="calcInput" placeholder="Contoh: 50000+15000*2">
+                    <button id="btnCalc" class="btn-primary" data-lang="btn_calculate">Hitung</button>
+                    <p id="calcResult" class="result-text"></p>
+                </div>
+                <!-- Converter -->
+                <div class="tool-box">
+                    <h3 data-lang="conv_title"><i class="fas fa-exchange-alt"></i> Kurs Real-time</h3>
+                    <div class="conv-flex">
+                        <select id="convFrom">
+                            <option value="USD">USD</option>
+                            <option value="IDR">IDR</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                        <span>ke</span>
+                        <select id="convTo">
+                            <option value="IDR">IDR</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+                    <button id="btnConvert" class="btn-primary" data-lang="btn_convert">Cek Kurs</button>
+                    <p id="convResult" class="result-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History & Chart Section -->
+        <section class="card history-card fade-in">
+            <h2 data-lang="history_title">Riwayat & Grafik</h2>
+            <canvas id="historyChart"></canvas>
+            <ul class="history-list" id="historyList">
+                <!-- Daftar riwayat masuk dari JavaScript -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
